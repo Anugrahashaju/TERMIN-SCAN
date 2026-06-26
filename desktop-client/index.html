@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    />
+    <title>TerminScan Desktop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">T</div>
+          <div>
+            <p class="eyebrow">TerminScan Desktop</p>
+            <h1>Hosted scanner client</h1>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="panel-label">Connection</p>
+          <label class="field">
+            <span>Hosted ingest endpoint</span>
+            <input id="endpoint" placeholder="https://your-app.example.com/api/ingest" />
+          </label>
+          <label class="field">
+            <span>Agent key</span>
+            <input id="agentKey" placeholder="tsa_..." />
+          </label>
+          <label class="field">
+            <span>Agent ID</span>
+            <input id="agentId" placeholder="my-laptop" />
+          </label>
+          <label class="field">
+            <span>Target (optional)</span>
+            <input id="target" placeholder="Leave blank for localhost + local subnet" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="saveButton" class="primary subtle">Save settings</button>
+          <button id="dashboardButton" class="ghost">Open dashboard</button>
+          <button id="scanButton" class="primary">Scan and upload</button>
+        </div>
+
+        <div class="panel help-panel">
+          <p class="panel-label">Rules</p>
+          <ul>
+            <li>Only localhost and private LAN targets are allowed.</li>
+            <li>The scan runs on this machine, not in the hosted browser app.</li>
+            <li>Results upload to your hosted TerminScan dashboard.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="hero">
+          <p class="eyebrow">Local execution</p>
+          <h2>Run the scan where the device actually lives.</h2>
+          <p class="muted">
+            This desktop client performs the scan locally, streams logs in real time, and
+            sends findings to your hosted TerminScan platform using the agent key you issue
+            from the dashboard.
+          </p>
+          <div class="status-row">
+            <div id="statusPill" class="status-pill">Idle</div>
+            <div id="resultMeta" class="result-meta">No scan yet</div>
+          </div>
+        </section>
+
+        <section class="terminal-card">
+          <div class="terminal-header">
+            <span>Agent log</span>
+            <span class="terminal-subtitle">Realtime local execution output</span>
+          </div>
+          <div id="terminal" class="terminal"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
